@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#EEF2F1;--card:#fff;--ink:#13232B;--mute:#5E6F76;--line:#D8E0E0;--acc:#0B7A75;--soft:#DDF0EE;--warn:#8A5A0B;--warnb:#FBF1D9;--bad:#A8322B;--badb:#F9E1DE;--ok:#23704A;--okb:#DFF1E6;--side:#13232B}
+[data-t=dark]{--bg:#0E181D;--card:#16252C;--ink:#E6EFEF;--mute:#93A5AB;--line:#263A42;--soft:#173A3A;--warn:#F0C673;--warnb:#3A2F14;--bad:#F2928B;--badb:#3C1D1B;--ok:#7FD0A0;--okb:#173324;--side:#0A1317}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+a{color:var(--acc)}h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em}h1{font-size:30px}h2{font-size:19px;margin-bottom:10px}
+aside{width:220px;background:var(--side);color:#DCE8E8;padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;flex:none}
+aside b{font-size:19px;padding:0 10px 14px;color:#fff}aside a{color:#B8CACB;text-decoration:none;padding:8px 10px;border-radius:8px}aside a:hover{background:#ffffff14}aside a.on{background:var(--acc);color:#fff}
+aside button{margin-top:auto}
+main{flex:1;padding:28px;min-width:0;max-width:1200px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.top p{margin:4px 0 0;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px}
+.stat b{font-size:30px;display:block;line-height:1.1}.stat span{color:var(--mute);font-size:13px}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button.p,.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}button.d{color:var(--bad)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.bar input{max-width:260px}.bar select{width:auto}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;background:var(--soft);color:var(--acc);white-space:nowrap}.chip.late{background:var(--badb);color:var(--bad)}.chip.soon{background:var(--warnb);color:var(--warn)}.chip.ok{background:var(--okb);color:var(--ok)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--mute);font-weight:600}tr.r{cursor:pointer}tr.r:hover{background:var(--soft)}
+.stream{display:grid;gap:8px}.it{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}.it .n{font-size:26px;font-weight:800;line-height:1}.it .n small{display:block;font-size:11px;font-weight:400;color:var(--mute)}.it .n.late{color:var(--bad)}.it .n.soon{color:var(--warn)}
+.opp h3{font-size:16px;margin:6px 0}.opp .m{color:var(--mute);font-size:13px}.opp .f{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}.opp .f select{width:auto;padding:3px 6px;font-size:13px}
+.pb{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:var(--acc)}
+.ph{margin:0 0 20px}.st{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.st input{width:auto;margin-top:5px}.st.done span{text-decoration:line-through;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(640px,94vw);padding:20px}dialog::backdrop{background:#0008}
+form.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}form.g label{display:grid;gap:3px;font-size:13px;color:var(--mute)}form.g label.w,form.g .w{grid-column:1/-1}form.g label input[type=checkbox]{width:auto;justify-self:start}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sec{margin-bottom:18px}.note{color:var(--mute);font-size:13px}
+@media(max-width:800px){body{display:block}aside{width:auto;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px}aside b{display:none}aside a{white-space:nowrap}aside button{margin:0 0 0 8px}main{padding:16px}form.g{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.it,.card{transition:border-color .15s}.it:hover,.opp:hover{border-color:var(--acc)}}
+</style></head><body>
+<aside id="nav"></aside><main id="app"></main><dialog id="m"></dialog>
+<script>
+const K='careerhub.v1',$=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,9);
+const L0={category:'Faculty,Friend,Family,Alumni,Student,Industry,Mentor,Other',strength:'Strong,Medium,New / Light',priority:'High,Medium,Low',status:'Active,Warm,Cold,Do Not Contact',appStatus:'Planned,Researching,Applying,Applied,Interview,Accepted,Rejected,Waitlist',degree:'BSc,MSc,PhD,Postdoc,Research Internship,Certificate,Other',reply:'Not sent,Sent,Replied,No reply,Interested,Declined',yesno:'Yes,No',oppType:'Scholarship,Internship,Masters,PhD,Fellowship,Grant',funding:'Fully funded,Partial,Unknown',oppStatus:'New,Interested,Applying,Applied,Skipped',rkind:'Manuscript,Project,Conference,Grant,Poster',rstatus:'Idea,Drafting,Under review,Revision,Published',lorStatus:'Not requested,Requested,Agreed,Submitted'};
+// field syntax: key:Label:type[:list]  types t text, d date, n note, s select, u url, e email, b checkbox
+const S={
+opps:{n:'Opportunities',f:'title:Title|type:Type:s:oppType|country:Country / host|funding:Funding:s:funding|level:Level|deadline:Deadline:d|cycle:Typical cycle|link:Link:u|status:My status:s:oppStatus|notes:Notes:n'},
+apps:{n:'Applications',f:'university:University|program:Program|degree:Degree:s:degree|country:Country|deadline:Deadline:d|status:Status:s:appStatus|funding:Funding|lorNeeded:LOR needed:s:yesno|priority:Priority:s:priority|notes:Notes:n'},
+profs:{n:'Professor outreach',f:'name:Professor|university:University|country:Country|area:Research area|email:Email:e|sent:Email sent:d|reply:Reply:s:reply|followUp:Next follow-up:d|deadline:App deadline:d|priority:Priority:s:priority|link:Profile:u|outcome:Outcome|notes:Notes:n'},
+contacts:{n:'Network',f:'name:Name|category:Category:s:category|org:Organization|role:Role|email:Email:e|phone:Phone|country:Country|helpsWith:Can help with|strength:Strength:s:strength|priority:Priority:s:priority|status:Status:s:status|lastContact:Last contact:d|followUp:Follow up by:d|linkedin:LinkedIn:u|notes:Notes:n'},
+lors:{n:'Recommendation letters',f:'referee:Referee|org:Organization|email:Email:e|target:Program|requested:Requested:s:yesno|agreed:Agreed:s:yesno|deadline:Deadline:d|submitted:Submitted:s:yesno|thanks:Thank-you sent:s:yesno|status:Status:s:lorStatus|notes:Notes:n'},
+research:{n:'Research',f:'title:Title|kind:Type:s:rkind|status:Status:s:rstatus|target:Target journal / venue|due:Due:d|link:Link:u|notes:Notes:n'},
+tasks:{n:'Tasks',f:'title:Task|area:Area|due:Due:d|done:Done:b|notes:Notes:n'},
+road:{n:'US roadmap steps',f:'phase:Phase|step:Step|link:Guide:u|done:Done:b|note:Note:n'},
+res:{n:'Resources',f:'title:Title|group:Group|link:Link:u|note:Note:n'}};
+for(const c in S)S[c].F=S[c].f.split('|').map(x=>{const[k,l,t='t',x2]=x.split(':');return[k,l,t,x2]});
+const NAV=[['dash','Overview'],['opps','Opportunities'],['t/apps','Applications'],['t/profs','Professors'],['t/contacts','Network'],['t/lors','Recommenders'],['t/research','Research'],['t/tasks','Tasks'],['road','US roadmap'],['res','Resources'],['admin','Admin']];
+const NX='http://www.nextopusa.com/';
+const seed=()=>{const o=(t,ty,c,f,lv,cy,l)=>({id:uid(),title:t,type:ty,country:c,funding:f,level:lv,cycle:cy,link:l,status:'New'});
+const D={meta:{title:'Career Hub',owner:'Abdullah',accent:'#0B7A75',theme:'',hidden:[]},lists:{},data:{}};
+for(const k in L0)D.lists[k]=L0[k].split(',');
+D.data.opps=[
+o('Fulbright Foreign Student Program','Masters','USA','Fully funded','Masters / PhD','Varies by country; usually opens mid-year','https://foreign.fulbrightonline.org'),
+o('Chevening Scholarships','Masters','UK','Fully funded','Masters','Opens ~Aug, closes ~early Nov','https://www.chevening.org'),
+o('Commonwealth Scholarships (CSC UK)','Masters','UK','Fully funded','Masters / PhD','Usually closes Oct–Dec','https://cscuk.fcdo.gov.uk'),
+o('Gates Cambridge Scholarship','PhD','UK','Fully funded','PhD / MPhil','Rounds close ~Oct and ~Dec','https://www.gatescambridge.org'),
+o('Clarendon Scholarships, Oxford','PhD','UK','Fully funded','Masters / PhD','Tied to Oxford deadlines, ~Jan','https://www.ox.ac.uk/clarendon'),
+o('DAAD scholarship database','Scholarship','Germany','Fully funded','Masters / PhD','Each programme differs; many close Oct–Dec','https://www.daad.de/en/study-and-research-in-germany/scholarships/'),
+o('Erasmus Mundus Joint Masters','Masters','Europe','Fully funded','Masters','Most close Jan–Feb','https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters'),
+o('MEXT (Japan Government)','Masters','Japan','Fully funded','Masters / PhD','Embassy round, usually Apr–May','https://www.studyinjapan.go.jp/en/'),
+o('Global Korea Scholarship (KGSP)','Masters','South Korea','Fully funded','Masters / PhD','Usually Feb–Mar','https://www.studyinkorea.go.kr'),
+o('Chinese Government Scholarship (CSC)','Masters','China','Fully funded','Masters / PhD','Usually Jan–Apr','https://www.campuschina.org'),
+o('Türkiye Burslari','Masters','Türkiye','Fully funded','Masters / PhD','Usually Jan–Feb','https://turkiyeburslari.gov.tr'),
+o('Stipendium Hungaricum','Masters','Hungary','Fully funded','Masters / PhD','Usually Jan','https://stipendiumhungaricum.hu'),
+o('Swedish Institute Scholarships','Masters','Sweden','Fully funded','Masters','Usually Oct–Feb','https://si.se/en/apply/scholarships/'),
+o('Knight-Hennessy Scholars, Stanford','PhD','USA','Fully funded','Graduate','Usually closes ~Oct','https://knight-hennessy.stanford.edu'),
+o('Australia Awards','Masters','Australia','Fully funded','Masters / PhD','Usually Feb–Apr','https://www.dfat.gov.au/people-to-people/australia-awards'),
+o('NIH Summer Internship Program','Internship','USA','Partial','Undergraduate / Masters','Usually closes ~Mar 1','https://www.training.nih.gov/programs/sip'),
+o('Mitacs Globalink Research Internship','Internship','Canada','Fully funded','Undergraduate','Usually closes ~Sep–Oct','https://www.mitacs.ca/our-programs/globalink-research-internship-students/'),
+o('DAAD RISE Germany','Internship','Germany','Fully funded','Undergraduate','Usually closes ~Dec','https://www.daad.de/rise/en/'),
+o('Caltech SURF','Internship','USA','Fully funded','Undergraduate','Usually closes ~Feb','https://sfp.caltech.edu/undergraduate-research/programs/surf'),
+o('IBRO grants and training','Grant','Global','Partial','Early career','Rolling; per programme','https://ibro.org/grants/'),
+o('Funded US PhD positions (assistantships)','PhD','USA','Fully funded','PhD','Most close Dec–Jan for Fall; contact professors earlier',NX+'late_deadlines')];
+D.data.road=[['Start','Basic but must-know terms','basic_terminology'],['Start','The ultimate application checklist','ultimate_checklist'],['Tests','Which tests do you need?','which_tests_to_take'],['Tests','All about GRE','all_about_GRE'],['Tests','All about TOEFL','all_about_toefl'],['Tests','All about IELTS','all_about_ielts'],['Choose','University selection procedure','university_selection_procedure'],['Choose','Emailing faculty members','contact_faculty_members'],['Choose','Late deadlines list','late_deadlines'],['Prepare','CV format','cv'],['Prepare','Statement of purpose','all_about_sop'],['Prepare','Recommendation letters','recommendation_letter'],['Prepare','Transcript evaluation (WES)','wes_transcript_evaluation'],['Apply','Online application','all_about_online_application'],['After','Phone interview','phone_interview'],['After','Visa application','visa_application'],['After','Embassy interview','embassy_interview'],['Fly','Economics of study in the USA','economics_of_higher_study_in_usa'],['Fly','Shopping list','shopping_list'],['Arrive','Health insurance','all_about_health_insurance'],['Arrive','Social Security number','getting_social_security']].map(([p,s,l])=>({id:uid(),phase:p,step:s,link:NX+l,done:''}));
+const r=(t,g,l,n='')=>({id:uid(),title:t,group:g,link:l,note:n});
+D.data.res=[r('NexTop USA home','NexTop',NX,'Bangla guide for US graduate applications'),r('NexTop timeline: what to do when','NexTop',NX+'timeline_of_success'),r('NexTop assistantship news','NexTop','http://nextopusa.com/category/others/assistantship-news/'),r('FindAPhD','Search','https://www.findaphd.com'),r('Academic Positions','Search','https://academicpositions.com'),r('EURAXESS','Search','https://euraxess.ec.europa.eu'),r('ScholarshipPortal','Search','https://www.scholarshipportal.com'),r('Opportunity Desk','Search','https://opportunitydesk.org'),r('NIH RePORTER (find funded labs)','Research','https://reporter.nih.gov'),r('Google Scholar','Research','https://scholar.google.com'),r('PubMed','Research','https://pubmed.ncbi.nlm.nih.gov'),r('ORCID','Research','https://orcid.org'),r('bioRxiv','Research','https://www.biorxiv.org'),r('Elsevier Journal Finder','Research','https://journalfinder.elsevier.com'),r('GRE (ETS)','Tests','https://www.ets.org/gre.html'),r('TOEFL (ETS)','Tests','https://www.ets.org/toefl.html'),r('IELTS','Tests','https://ielts.org')];
+['apps','profs','contacts','lors','research','tasks'].forEach(c=>D.data[c]=[]);return D};
+let D,Q='',O={t:'All',f:0,q:''};
+async function load(){try{D=JSON.parse(localStorage.getItem(K))}catch(x){}
+if(!D){try{const r=await fetch('data.json');if(r.ok)D=await r.json()}catch(x){}}
+D=D||seed();save();go()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(x){}};
+const T=()=>new Date(new Date().toDateString()),dl=d=>Math.round((new Date(d+'T00:00')-T())/864e5);
+const cls=n=>n<0?'late':n<=14?'soon':'ok',dtxt=n=>n<0?-n+'d overdue':n==0?'today':n+'d left';
+const dchip=d=>{if(!d)return'';const n=dl(d);return isNaN(n)?e(d):`<span class="chip ${cls(n)}" title="${d}">${d} · ${dtxt(n)}</span>`};
+function go(){document.documentElement.dataset.t=D.meta.theme||'';document.documentElement.style.setProperty('--acc',D.meta.accent);document.title=D.meta.title;
+const r=location.hash.slice(2)||'dash';$('#nav').innerHTML=`<b>${e(D.meta.title)}</b>`+NAV.filter(n=>!D.meta.hidden.includes(n[0])).map(n=>`<a href="#/${n[0]}" class="${r==n[0]?'on':''}">${n[1]}</a>`).join('')+`<button onclick="D.meta.theme=D.meta.theme?'':'dark';save();go()">Light / dark</button>`;
+const[v,c]=r.split('/');$('#app').innerHTML=(({dash,opps,road,res,admin,t:()=>tbl(c)})[v]||dash)();window.scrollTo(0,0)}
+addEventListener('hashchange',go);
+const hd=(t,s='',b='')=>`<div class="top"><div><h1>${t}</h1><p>${s}</p></div><div class="row">${b}</div></div>`;
+const addB=c=>`<button class="p" onclick="edit('${c}')">Add</button>`;
+function items(){const o=[],t=D.data,a=(d,x,k,c,id)=>d&&o.push({d,x,k,c,id,n:dl(d)});
+t.opps.filter(x=>x.status!='Skipped'&&x.status!='Applied').forEach(x=>a(x.deadline,x.title,'Opportunity','opps',x.id));
+t.apps.filter(x=>!/Accepted|Rejected/.test(x.status)).forEach(x=>a(x.deadline,x.university+' · '+x.program,'Application','apps',x.id));
+t.profs.forEach(x=>{a(x.followUp,'Follow up with '+x.name,'Professor','profs',x.id);a(x.deadline,x.name+' · '+x.university+' deadline','Professor','profs',x.id)});
+t.contacts.filter(x=>x.status!='Do Not Contact').forEach(x=>a(x.followUp,'Follow up with '+x.name,'Network','contacts',x.id));
+t.lors.filter(x=>x.status!='Submitted').forEach(x=>a(x.deadline,'LOR from '+x.referee+' for '+x.target,'Recommender','lors',x.id));
+t.tasks.filter(x=>!x.done).forEach(x=>a(x.due,x.title,'Task','tasks',x.id));
+t.research.filter(x=>x.status!='Published').forEach(x=>a(x.due,x.title,'Research','research',x.id));
+return o.filter(x=>x.n>=-60).sort((a,b)=>a.n-b.n)}
+function dash(){const t=D.data,it=items(),rd=t.road.filter(x=>x.done).length,pc=t.road.length?Math.round(rd/t.road.length*100):0;
+const st=(n,l)=>`<div class="card stat"><b>${n}</b><span>${l}</span></div>`;
+return hd(`Hello, ${e(D.meta.owner)}`,T().toDateString(),`<a class="btn p" href="#/opps">Find funding</a>`)+
+`<div class="grid stats">${st(t.apps.filter(x=>!/Accepted|Rejected/.test(x.status)).length,'Open applications')}${st(it.filter(x=>x.n>=0&&x.n<=30).length,'Due in 30 days')}${st(it.filter(x=>x.n<0).length,'Overdue')}${st(t.lors.filter(x=>x.status!='Submitted'&&x.referee).length,'Letters pending')}${st(t.opps.filter(x=>x.funding=='Fully funded').length,'Fully funded options')}</div>
+<div class="card sec"><h2>US roadmap · ${pc}%</h2><div class="pb"><i style="width:${pc}%"></i></div><a href="#/road">${rd} of ${t.road.length} steps done</a></div>
+<h2>Next dates</h2><div class="stream">${it.slice(0,12).map(x=>`<div class="it" onclick="edit('${x.c}','${x.id}')"><div class="n ${cls(x.n)}">${Math.abs(x.n)}<small>${x.n<0?'days late':x.n==0?'today':'days left'}</small></div><div>${e(x.x)}<div class="note">${x.d}</div></div><span class="chip">${x.k}</span></div>`).join('')||'<p class="note">No dates yet. Add deadlines in Opportunities, Applications or Professors.</p>'}</div>`}
+function opps(){const y=D.data.opps.filter(x=>(O.t=='All'||x.type==O.t)&&(!O.f||x.funding=='Fully funded')&&(!O.q||JSON.stringify(x).toLowerCase().includes(O.q.toLowerCase())))
+.sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+const tabs=['All',...D.lists.oppType].map(t=>`<button class="${O.t==t?'on':''}" onclick="O.t='${t}';go()">${t}</button>`).join('');
+return hd('Opportunities','Scholarships, internships, Masters and PhD programmes. Deadlines change every year, so confirm on the official site before relying on a date.',addB('opps'))+
+`<div class="bar tabs">${tabs}<label class="row"><input type="checkbox" style="width:auto" ${O.f?'checked':''} onchange="O.f=this.checked?1:0;go()"> Fully funded only</label><input placeholder="Search" value="${e(O.q)}" onchange="O.q=this.value;go()"></div>
+<div class="grid">${y.map(x=>`<div class="card opp"><div class="row"><span class="chip">${e(x.type)}</span><span class="chip ${x.funding=='Fully funded'?'ok':''}">${e(x.funding)}</span></div><h3>${e(x.title)}</h3><div class="m">${e(x.country)} · ${e(x.level)}</div><div class="m">${x.deadline?dchip(x.deadline):e(x.cycle||'Deadline not set')}</div>
+<div class="f"><select onchange="upd('opps','${x.id}','status',this.value)">${D.lists.oppStatus.map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select>${x.link?`<a class="btn" href="${e(x.link)}" target="_blank" rel="noopener">Official site</a>`:''}<button onclick="edit('opps','${x.id}')">Edit</button></div></div>`).join('')||'<p class="note">Nothing matches.</p>'}</div>`}
+function road(){const g={};D.data.road.forEach(x=>(g[x.phase]=g[x.phase]||[]).push(x));
+return hd('US roadmap','In order, following the NexTop USA guides.',addB('road')+`<a class="btn" href="${NX}timeline_of_success" target="_blank" rel="noopener">NexTop timeline</a>`)+Object.entries(g).map(([p,a])=>`<div class="ph card"><h2>${e(p)}</h2>${a.map(x=>`<div class="st ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="upd('road','${x.id}','done',this.checked?'1':'')"><span style="flex:1">${e(x.step)}${x.note?`<div class="note">${e(x.note)}</div>`:''}</span>${x.link?`<a href="${e(x.link)}" target="_blank" rel="noopener">Open</a>`:''}<button onclick="edit('road','${x.id}')">Edit</button></div>`).join('')}</div>`).join('')}
+function res(){const g={};D.data.res.forEach(x=>(g[x.group]=g[x.group]||[]).push(x));
+return hd('Resources','Search tools, test sites and guides.',addB('res'))+Object.entries(g).map(([p,a])=>`<h2>${e(p)}</h2><div class="grid sec">${a.map(x=>`<div class="card"><a href="${e(x.link)}" target="_blank" rel="noopener"><b>${e(x.title)}</b></a><div class="note">${e(x.note)}</div><button onclick="edit('res','${x.id}')">Edit</button></div>`).join('')}</div>`).join('')}
+const cell=(f,v)=>!v?'':f[2]=='d'?dchip(v):f[2]=='u'?`<a href="${e(v)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">open</a>`:f[2]=='e'?`<a href="mailto:${e(String(v).split(/[\s,;]+/)[0])}" onclick="event.stopPropagation()">${e(String(v).split(/[\s,;]+/)[0])}</a>`:f[2]=='b'?'✓':e(v);
+function tbl(c){const s=S[c];if(!s)return'';const F=s.F.filter(f=>f[2]!='n').slice(0,7),q=Q.toLowerCase(),rows=D.data[c].filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+return hd(s.n,rows.length+' entries',addB(c))+`<div class="bar"><input placeholder="Search" value="${e(Q)}" onchange="Q=this.value;go()"></div><div class="tw"><table><tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}</tr>${rows.map(r=>`<tr class="r" onclick="edit('${c}','${r.id}')">${F.map(f=>`<td>${cell(f,r[f[0]])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="9" class="note">Empty. Add an entry, or import your Excel tracker in Admin.</td></tr>`}</table></div>`}
+function fld(f,v=''){const[k,l,t,x]=f;let i;if(t=='s'){const o=D.lists[x]||[];i=`<select name="${k}"><option></option>${(v&&!o.includes(v)?[...o,v]:o).map(z=>`<option ${z==v?'selected':''}>${e(z)}</option>`).join('')}</select>`}
+else if(t=='n')i=`<textarea name="${k}" rows="3">${e(v)}</textarea>`;else if(t=='b')i=`<input type="checkbox" name="${k}" ${v?'checked':''}>`;else i=`<input name="${k}" type="${t=='d'?'date':'text'}" value="${e(v)}">`;
+return`<label class="${t=='n'?'w':''}">${f[1]}${i}</label>`}
+function edit(c,id){const s=S[c],r=id?D.data[c].find(x=>x.id==id):{};const m=$('#m');
+m.innerHTML=`<h2>${id?'Edit':'Add'} · ${s.n}</h2><form class="g" onsubmit="event.preventDefault();saveRow('${c}','${id||''}',this)">${s.F.map(f=>fld(f,r[f[0]])).join('')}<div class="row w"><button class="p">Save</button><button type="button" onclick="$('#m').close()">Cancel</button>${id?`<button type="button" class="d" style="margin-left:auto" onclick="delRow('${c}','${id}')">Delete</button>`:''}</div></form>`;m.showModal()}
+function saveRow(c,id,f){const o=id?D.data[c].find(x=>x.id==id):{id:uid()};S[c].F.forEach(([k,,t])=>o[k]=t=='b'?(f[k].checked?'1':''):f[k].value.trim());if(!id)D.data[c].push(o);save();$('#m').close();go()}
+function delRow(c,id){if(confirm('Delete this entry?')){D.data[c]=D.data[c].filter(x=>x.id!=id);save();$('#m').close();go()}}
+function upd(c,id,k,v){D.data[c].find(x=>x.id==id)[k]=v;save();go()}
+// ---------- admin ----------
+function admin(){const m=D.meta;
+return hd('Admin','Everything on this site is editable here.')+
+`<div class="card sec"><h2>Look and identity</h2><form class="g" onchange="adm(this)"><label>Site title<input name="title" value="${e(m.title)}"></label><label>Your name<input name="owner" value="${e(m.owner)}"></label><label>Accent colour<input name="accent" type="color" value="${m.accent}"></label></form></div>
+<div class="card sec"><h2>Sections in the menu</h2><div class="row">${NAV.filter(n=>n[0]!='dash'&&n[0]!='admin').map(n=>`<label class="row"><input type="checkbox" style="width:auto" ${m.hidden.includes(n[0])?'':'checked'} onchange="tg('${n[0]}',this.checked)">${n[1]}</label>`).join('')}</div></div>
+<div class="card sec"><h2>Data tables</h2><div class="row">${Object.keys(S).map(c=>`<span class="row"><a class="btn" href="#/t/${c}">${S[c].n} (${D.data[c].length})</a><button class="d" onclick="clr('${c}')">Clear</button></span>`).join('')}</div></div>
+<div class="card sec"><h2>Dropdown options</h2><p class="note">One option per line. These feed every dropdown on the site.</p><form class="g" onchange="lst(this)">${Object.keys(D.lists).map(k=>`<label>${k}<textarea name="${k}" rows="4">${e(D.lists[k].join('\n'))}</textarea></label>`).join('')}</form></div>
+<div class="card sec"><h2>Import your Excel tracker</h2><p class="note">Reads Network Database, Professor Tracking, Applications Tracker, LOR Tracker, Universities and the faculty sheet. Runs in your browser; nothing is uploaded.</p><input type="file" accept=".xlsx" onchange="imp(this)"></div>
+<div class="card sec"><h2>Backup and use on any device</h2><p class="note">Data lives in this browser. To use it anywhere: download the backup, then either import it on another device, or commit it to your repo as <b>data.json</b> and use “Load data.json”. A public repo makes that file public, so keep personal contacts out of it, or use a private repo.</p><div class="row"><button onclick="exp()">Download backup (data.json)</button><label class="btn">Restore backup<input type="file" accept=".json" hidden onchange="rst(this)"></label><button onclick="ld()">Load data.json from site</button><button class="d" onclick="if(confirm('Erase everything and restore the starter data?')){D=seed();save();go()}">Reset to starter data</button></div></div>`}
+function adm(f){D.meta.title=f.title.value;D.meta.owner=f.owner.value;D.meta.accent=f.accent.value;save();go();location.hash='#/admin'}
+function tg(k,on){const h=D.meta.hidden.filter(x=>x!=k);if(!on)h.push(k);D.meta.hidden=h;save();go()}
+function lst(f){for(const k in D.lists)D.lists[k]=f[k].value.split('\n').map(x=>x.trim()).filter(Boolean);save()}
+function clr(c){if(confirm('Clear all '+S[c].n+'?')){D.data[c]=[];save();go()}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='data.json';a.click()}
+async function rst(i){try{D=JSON.parse(await i.files[0].text());save();go()}catch(x){alert('That file is not a valid backup.')}}
+async function ld(){try{const r=await fetch('data.json',{cache:'no-store'});D=await r.json();save();go()}catch(x){alert('No data.json found next to index.html.')}}
+const MAP={'Network Database':['contacts','Name','Name>name|Category>category|Relationship Strength>strength|Organization / University>org|Position / Role>role|Email>email|Phone>phone|Country>country|Can Help With>helpsWith|Priority>priority|Contact Status>status|Last Contact Date>lastContact|Follow-Up By>followUp|Linkedin Link>linkedin|Notes>notes'],
+'Professior Tracking':['profs','Professor Name','Professor Name>name|University>university|Country>country|Research Area>area|Email>email|Email Sent Date>sent|Reply Status>reply|Next Follow-up Date>followUp|Outcome>outcome|Application Deadline>deadline|Priority>priority|Profile Link>link|Notes>notes'],
+'Applications Tracker':['apps','University','University>university|Program>program|Degree>degree|Country>country|Application Deadline>deadline|Application Status>status|Funding / Scholarship>funding|LOR Needed>lorNeeded|Priority>priority|Notes>notes'],
+'Universities & Programs':['apps','University','University>university|Program>program|Degree>degree|Country>country|Deadline>deadline|Status>status|Priority>priority|Notes>notes'],
+'LOR Tracker':['lors','Referee Name','Referee Name>referee|Organization>org|Email>email|Target Program / University>target|Requested?>requested|Agreed?>agreed|Deadline>deadline|Submitted?>submitted|Thank You Sent?>thanks|Current Status>status|Notes>notes'],
+'USTC ALL Faculty Email And name':['contacts','Name','Name>name|Email>email|Position>role|Contact Number>phone',{category:'Faculty',org:'USTC'}]};
+async function imp(i){const f=i.files[0];if(!f)return;if(typeof XLSX=='undefined'){alert('The Excel reader did not load. Check your connection and try again.');return}
+const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});let n=0;
+for(const[sh,[c,mk,m,def]]of Object.entries(MAP)){const ws=wb.Sheets[sh];if(!ws)continue;const R=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}),hi=R.findIndex(r=>r.some(x=>String(x).trim()==mk));if(hi<0)continue;
+const H=R[hi].map(x=>String(x).trim()),mp=Object.fromEntries(m.split('|').map(p=>p.split('>'))),T0=Object.fromEntries(S[c].F.map(f=>[f[0],f[2]])),key=mp[mk];
+const seen=new Set(D.data[c].map(x=>(x[key]||'')+(x.university?x.program:x.email||'')));
+for(const r of R.slice(hi+1)){const o={id:uid(),...(def||{})};H.forEach((h,j)=>{const k=mp[h];if(!k)return;let v=r[j];if(v instanceof Date)v=new Date(v.getTime()+432e5).toISOString().slice(0,10);else if(typeof v=='number'&&T0[k]=='d')v=new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);v=String(v??'').trim();if(T0[k]=='d'&&!/^\d{4}-\d\d-\d\d$/.test(v))v='';if(v)o[k]=v});
+if(!o[key])continue;const sk=o[key]+(o.university?o.program||'':o.email||'');if(seen.has(sk))continue;seen.add(sk);D.data[c].push(o);n++}}
+save();alert(n+' new rows imported.');go()}
+load();
+</script></body></html>
