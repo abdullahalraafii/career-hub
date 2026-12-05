@@ -1,0 +1,3 @@
+.path{display:flex;gap:6px;margin-bottom:18px}.ps{flex:1;padding:14px 22px 14px 16px;background:#fff;border:1px solid var(--line);clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%);border-radius:10px;color:#8a96aa}.ps.on{background:linear-gradient(135deg,#27418a,#4a5cf0);color:#fff}.ps b{display:block;font:800 22px Manrope}.ps span{font-size:11px;letter-spacing:1px}
+.spark{width:100%;height:60px;display:block;margin-top:8px}.rate select{width:60px}td select{min-width:62px}
+@media(max-width:760px){.path{flex-wrap:wrap}.ps{flex:1 0 45%}}

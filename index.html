@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220">
+<title>Rafi Research & Career OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="v2.css"><link rel="stylesheet" href="ai.css"><link rel="stylesheet" href="v3.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">R</div><div><b>RAFI <span>OS</span></b><small>RESEARCH & CAREER</small></div></div>
+ <div class="side-label">WORKSPACE</div>
+ <nav id="nav">
+  <button class="nav-item active" data-page="overview"><i>◫</i> Overview</button>
+  <button class="nav-item" data-page="opportunities"><i>✧</i> Opportunity gallery <span class="nav-count" id="oppCount">0</span></button>
+  <button class="nav-item" data-page="applications"><i>▤</i> Applications</button>
+  <button class="nav-item" data-page="research"><i>⌘</i> Research portfolio</button>
+  <button class="nav-item" data-page="network"><i>◎</i> Network & supervisors</button>
+  <button class="nav-item" data-page="documents"><i>▧</i> Documents & LORs</button>
+  <button class="nav-item" data-page="readiness"><i>◷</i> Readiness checklist</button>
+  <button class="nav-item" data-page="timeline"><i>◷</i> Timeline & tasks</button>
+  <button class="nav-item" data-page="skills"><i>⌁</i> Skills matrix</button>
+ </nav>
+ <div class="side-label">MANAGEMENT</div>
+ <button class="nav-item" data-page="admin"><i>⚙</i> Admin dashboard</button>
+ <div class="sidebar-bottom"><div class="sync-indicator"><span class="dot"></span><div><b>Local workspace</b><small id="syncLabel">Saved in this browser</small></div></div><button class="nav-item" data-page="settings"><i>☷</i> Settings & backup</button><div class="side-foot">PERSONAL COMMAND CENTER · v3.0</div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div><div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="quickAdd" title="Quick add">＋</button><div class="avatar" id="avatar">R</div></div></header>
+ <div class="content" id="content"></div>
+ <footer>RAFI RESEARCH & CAREER OS <span>·</span> Built for a research-led global career</footer>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal"><div class="modal-head"><div><small id="modalEyebrow">NEW RECORD</small><h2 id="modalTitle">Add record</h2></div><button class="icon-btn" id="closeModal">×</button></div><div id="modalBody"></div></section></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="app.js"></script><script src="v2.js"></script><script src="ai.js"></script><script src="v3.js"></script>
+</body></html>
